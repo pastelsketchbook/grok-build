@@ -12,6 +12,8 @@
 
 pub mod cache;
 pub mod color_support;
+mod ffe_dark;
+mod ffe_light;
 mod grokday;
 mod groknight;
 pub mod md_style;
@@ -33,6 +35,10 @@ pub enum ThemeKind {
     TokyoNight = 2,
     RosePineMoon = 3,
     OscuraMidnight = 5,
+    /// FFE (Fuzzy Find Everything) dark — cool navy charcoal + mint.
+    FfeDark = 6,
+    /// FFE light — cool pale base + deepened mint/coral accents.
+    FfeLight = 7,
     /// Meta-variant: follow system dark/light appearance.
     ///
     /// Never stored in `cache::CURRENT` — resolved to a concrete
@@ -51,6 +57,8 @@ impl ThemeKind {
         ThemeKind::TokyoNight,
         ThemeKind::RosePineMoon,
         ThemeKind::OscuraMidnight,
+        ThemeKind::FfeDark,
+        ThemeKind::FfeLight,
     ];
 
     /// Theme kinds available on the current terminal.
@@ -78,6 +86,8 @@ impl ThemeKind {
             Self::GrokDay => "grokday",
             Self::RosePineMoon => "rosepine-moon",
             Self::OscuraMidnight => "oscura-midnight",
+            Self::FfeDark => "ffe-dark",
+            Self::FfeLight => "ffe-light",
             Self::Auto => "auto",
         }
     }
@@ -94,6 +104,9 @@ impl ThemeKind {
             Self::GrokDay => false,
             Self::RosePineMoon => true,
             Self::OscuraMidnight => true,
+            // Cool-tinted navy / pale-gray bases lose character when quantized.
+            Self::FfeDark => true,
+            Self::FfeLight => true,
             // Auto is resolved to a concrete theme before rendering.
             Self::Auto => false,
         }
@@ -112,6 +125,8 @@ impl ThemeKind {
                 Some(Self::RosePineMoon)
             }
             "oscura" | "oscura-midnight" => Some(Self::OscuraMidnight),
+            "ffe-dark" | "ffedark" | "ffe_dark" => Some(Self::FfeDark),
+            "ffe-light" | "ffelight" | "ffe_light" | "ffe" => Some(Self::FfeLight),
             _ => None,
         }
     }
@@ -147,6 +162,9 @@ pub fn display_name_for_canonical(value: &str) -> &str {
         "grokday" => "Grok Day",
         "tokyonight" => "Tokyo Night",
         "rosepine-moon" => "Rose Pine Moon",
+        "oscura-midnight" => "Oscura Midnight",
+        "ffe-dark" => "FFE Dark",
+        "ffe-light" => "FFE Light",
         other => other,
     }
 }
@@ -275,6 +293,8 @@ impl Theme {
             ThemeKind::GrokDay => Self::grokday(),
             ThemeKind::RosePineMoon => Self::rosepine_moon(),
             ThemeKind::OscuraMidnight => Self::oscura_midnight(),
+            ThemeKind::FfeDark => Self::ffe_dark(),
+            ThemeKind::FfeLight => Self::ffe_light(),
             // Auto is resolved to a concrete theme before being stored;
             // if reached, fall back to GrokNight.
             ThemeKind::Auto => Self::groknight(),
@@ -684,6 +704,8 @@ mod tests {
         assert!(!ThemeKind::TokyoNight.is_auto());
         assert!(!ThemeKind::RosePineMoon.is_auto());
         assert!(!ThemeKind::OscuraMidnight.is_auto());
+        assert!(!ThemeKind::FfeDark.is_auto());
+        assert!(!ThemeKind::FfeLight.is_auto());
     }
 
     #[test]
@@ -703,7 +725,9 @@ mod tests {
         assert!(Theme::tokyonight().is_dark());
         assert!(Theme::rosepine_moon().is_dark());
         assert!(Theme::oscura_midnight().is_dark());
+        assert!(Theme::ffe_dark().is_dark());
         assert!(!Theme::grokday().is_dark());
+        assert!(!Theme::ffe_light().is_dark());
     }
 
     #[test]
@@ -985,6 +1009,8 @@ mod tests {
                 ThemeKind::TokyoNight => Theme::tokyonight(),
                 ThemeKind::RosePineMoon => Theme::rosepine_moon(),
                 ThemeKind::OscuraMidnight => Theme::oscura_midnight(),
+                ThemeKind::FfeDark => Theme::ffe_dark(),
+                ThemeKind::FfeLight => Theme::ffe_light(),
                 ThemeKind::Auto => unreachable!("ALL excludes Auto"),
             };
             let track = lum(theme.scrollbar_bg, "scrollbar_bg", kind);
@@ -1133,6 +1159,9 @@ mod tests {
             ThemeKind::from_name("oscura-midnight"),
             Some(ThemeKind::OscuraMidnight)
         );
+        assert_eq!(ThemeKind::from_name("ffe-dark"), Some(ThemeKind::FfeDark));
+        assert_eq!(ThemeKind::from_name("ffe-light"), Some(ThemeKind::FfeLight));
+        assert_eq!(ThemeKind::from_name("ffe"), Some(ThemeKind::FfeLight));
     }
 
     /// `FromStr` agrees with `from_name` for all canonicals + aliases.
@@ -1156,6 +1185,13 @@ mod tests {
             ("rose-pine", ThemeKind::RosePineMoon),
             ("rosepine-moon", ThemeKind::RosePineMoon),
             ("rose-pine-moon", ThemeKind::RosePineMoon),
+            ("ffe-dark", ThemeKind::FfeDark),
+            ("ffedark", ThemeKind::FfeDark),
+            ("ffe_dark", ThemeKind::FfeDark),
+            ("ffe-light", ThemeKind::FfeLight),
+            ("ffelight", ThemeKind::FfeLight),
+            ("ffe_light", ThemeKind::FfeLight),
+            ("ffe", ThemeKind::FfeLight),
         ];
         for (name, expected) in cases {
             assert_eq!(

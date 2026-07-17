@@ -94,16 +94,16 @@ alacritty_terminal = "0.26.0"
 ansi-to-tui = "7.0.0"
 ansi-width = "0.1"
 anstyle = "1.0"
-anstyle-lossy = "1.1.4"
+anstyle-lossy = "1.1.5"
 anstyle-parse = "0.2"
-anstyle-syntect = "1.0.4"
+anstyle-syntect = "1.0.5"
 anyhow = { version = "1", features = ["backtrace"] }
 arboard = "3.6"
-arc-swap = "1.7"
+arc-swap = "1.9"
 assert_matches = "1.5.0"
-async-compression = { version = "0.4.17", default-features = false, features = ["gzip", "zstd", "tokio"] }
-async-lsp = { version = "0.2.3", features = ["tokio", "tracing"] }
-async-openai = { version = "0.33.0", features = ["responses"] }
+async-compression = { version = "0.4.42", default-features = false, features = ["gzip", "zstd", "tokio"] }
+async-lsp = { version = "0.2.4", features = ["tokio", "tracing"] }
+async-openai = { version = "0.33.1", features = ["responses"] }
 async-stream = "0.3"
 async-trait = "0.1"
 axum = { version = "0.8", features = ["macros", "ws"] }
@@ -112,13 +112,13 @@ backtrace = "0.3"
 base64 = "0.22"
 blake3 = "1"
 bytes = { version = "1", features = ["serde"] }
-camino = "1.1.10"
+camino = "1.2.4"
 chrono = "0.4"
 clap = { version = "4", features = ["derive", "env"] }
 clap_complete = { version = "4" }
 colored_json = "5"
 core-foundation = "0.10"
-crc32fast = "1.4"
+crc32fast = "1.5"
 criterion = "0.6"
 crossbeam = "0.8"
 crossterm = "0.28"
@@ -138,7 +138,7 @@ fastrace-opentelemetry = { version = "0.18" }
 fastrace-reqwest = { version = "0.2" }
 fastrace-tonic = { version = "0.1" }
 fastrand = "2"
-filetime = "0.2.25"
+filetime = "0.2.29"
 flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
 fontdb = "0.23"
 fs2 = "0.4"
@@ -156,7 +156,7 @@ http = "1"
 http-body-util = "0.1"
 humantime-serde = "1"
 ignore = "0.4"
-image = { version = "0.25.9", default-features = false }
+image = { version = "0.25.10", default-features = false }
 indexmap = { version = "2", features = ["serde"] }
 indicatif = "0.18"
 infer = "0.19.0"
@@ -169,7 +169,7 @@ lipsum = "0.9"
 log = { version = "0.4", features = ["kv", "kv_unstable"] }
 md5 = "0.8"
 mermaid-to-svg = { path = "third_party/mermaid-to-svg" }
-minijinja = "2.9"
+minijinja = "2.21"
 mockito = "1"
 moka = "0.12"
 nix = { version = "0.30", features = ["poll", "process", "signal", "sched", "term", "mount", "fs", "ioctl", "mman", "reboot", "user"] }
@@ -185,9 +185,9 @@ opentelemetry-http = { version = "0.32", features = ["reqwest-blocking"] }
 opentelemetry-otlp = { version = "0.32", features = ["grpc-tonic", "reqwest-blocking-client", "tls-roots"] }
 opentelemetry-proto = { version = "0.32", features = ["gen-tonic"] }
 opentelemetry_sdk = { version = "0.32.1", features = ["spec_unstable_metrics_views"] }
-parking_lot = "0.12.4"
+parking_lot = "0.12.5"
 pbjson-build = "0.9"
-pdf_oxide = { version = "0.3.43", features = ["rendering"] }
+pdf_oxide = { version = "0.3.74", features = ["rendering"] }
 petgraph = { version = "0.6.5", default-features = false, features = ["serde-1", "stable_graph"] }
 portable-pty = "0.9"
 pprof = "0.15"
@@ -204,7 +204,7 @@ rayon = "1"
 reflink-copy = "0.1"
 regex = "1"
 reqwest = { version = "0.12", features = ["rustls-tls", "stream", "json", "multipart", "http2", "blocking", "socks"], default-features = false }
-reqwest-middleware = { version = "0.4.1", features = ["json", "multipart"] }
+reqwest-middleware = { version = "0.4.2", features = ["json", "multipart"] }
 resvg = { version = "0.47", default-features = false, features = ["text"] }
 ring = "0.17"
 rsa = "0.9"
@@ -257,7 +257,7 @@ tracing-subscriber = { version = "0.3.23", default-features = false, features = 
 ts-rs = "12.0"
 tui-scrollbar = "0.2"
 two-face = { version = "0.4", default-features = false, features = ["syntect-fancy"] }
-unicode-segmentation = "1.12.0"
+unicode-segmentation = "1.13.3"
 unicode-width = "0.2"
 url = "2"
 urlencoding = "2"
@@ -265,9 +265,9 @@ uuid = { version = "1", features = ["serde", "v4", "v5"] }
 vte = "0.15.0"
 wait-timeout = "0.2"
 walkdir = "2"
-webbrowser = { version = "1.0.4" }
+webbrowser = { version = "1.2.1" }
 which = "8"
-whoami = "1.4"
+whoami = "1.6"
 windows = { version = "0.61", features = ["Win32_Security", "Win32_Security_Authorization", "Win32_Foundation", "Win32_System_Threading", "Win32_System_JobObjects", "Win32_System_Console", "Win32_System_Pipes"] }
 wiremock = "0.6"
 wl-clipboard-rs = "0.9"

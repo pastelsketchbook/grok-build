@@ -57,7 +57,7 @@ once_cell = { workspace = true }
 dashmap = { workspace = true }
 # Parsing, keeping it here to avoid pollution
 tree-sitter = "0.25.10"
-tree-sitter-rust = "0.24.0"
+tree-sitter-rust = "0.24.2"
 tree-sitter-typescript = "0.23.2"
 tree-sitter-python = "0.25.0"
 tree-sitter-go = "0.25.0"

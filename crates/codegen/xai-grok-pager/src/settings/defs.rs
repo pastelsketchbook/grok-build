@@ -38,6 +38,7 @@ pub(crate) const MAX_THOUGHTS_WIDTH_KEY: &str = "max_thoughts_width";
 // ---------------------------------------------------------------------------
 
 /// Full theme catalog including the "auto" meta-variant. Used by `theme` only.
+// Order mirrors `ThemeKind::ALL` (plus leading "auto").
 const THEME_CHOICES: &[EnumChoice] = &[
     EnumChoice {
         canonical: "auto",
@@ -69,6 +70,16 @@ const THEME_CHOICES: &[EnumChoice] = &[
         canonical: "oscura-midnight",
         display: "Oscura Midnight",
         description: "Deep dark with warm accents; needs truecolor.",
+    },
+    EnumChoice {
+        canonical: "ffe-dark",
+        display: "FFE Dark",
+        description: "Fuzzy Find Everything dark: mint on navy; needs truecolor.",
+    },
+    EnumChoice {
+        canonical: "ffe-light",
+        display: "FFE Light",
+        description: "Fuzzy Find Everything light: mint on pale gray; needs truecolor.",
     },
 ];
 
@@ -498,6 +509,16 @@ const CONCRETE_THEME_CHOICES: &[EnumChoice] = &[
         canonical: "oscura-midnight",
         display: "Oscura Midnight",
         description: "Deep dark with warm accents; needs truecolor.",
+    },
+    EnumChoice {
+        canonical: "ffe-dark",
+        display: "FFE Dark",
+        description: "Fuzzy Find Everything dark: mint on navy; needs truecolor.",
+    },
+    EnumChoice {
+        canonical: "ffe-light",
+        display: "FFE Light",
+        description: "Fuzzy Find Everything light: mint on pale gray; needs truecolor.",
     },
 ];
 

@@ -1,8 +1,9 @@
 //! Syntax highlighting initialization.
 //!
 //! Provides lazily-initialized `Syntect` instances for code highlighting.
-//! Dark themes (GrokNight, TokyoNight) share `grok-night.tmTheme`;
-//! GrokDay uses `grok-day.tmTheme` with deepened colors for light backgrounds.
+//! Dark themes (GrokNight, RosePine, Oscura) share `grok-night.tmTheme`;
+//! TokyoNight uses its own palette; GrokDay uses `grok-day.tmTheme`;
+//! FFE themes use the Fuzzy Find Everything `.tmTheme` pair.
 
 use std::sync::OnceLock;
 
@@ -13,6 +14,8 @@ use crate::theme::ThemeKind;
 static SYNTECT_GROKNIGHT: OnceLock<Syntect> = OnceLock::new();
 static SYNTECT_TOKYONIGHT: OnceLock<Syntect> = OnceLock::new();
 static SYNTECT_GROKDAY: OnceLock<Syntect> = OnceLock::new();
+static SYNTECT_FFE_DARK: OnceLock<Syntect> = OnceLock::new();
+static SYNTECT_FFE_LIGHT: OnceLock<Syntect> = OnceLock::new();
 
 /// Convert syntect style to ratatui foreground-only style, quantized for terminal color support.
 pub fn syntect_to_ratatui_fg(style: syntect::highlighting::Style) -> ratatui::style::Style {
@@ -75,5 +78,9 @@ pub fn get_syntect() -> &'static Syntect {
             .get_or_init(|| Syntect::new(include_bytes!("../assets/tokyo-night.tmTheme"))),
         ThemeKind::GrokDay => SYNTECT_GROKDAY
             .get_or_init(|| Syntect::new(include_bytes!("../assets/grok-day.tmTheme"))),
+        ThemeKind::FfeDark => SYNTECT_FFE_DARK
+            .get_or_init(|| Syntect::new(include_bytes!("../assets/ffe-dark.tmTheme"))),
+        ThemeKind::FfeLight => SYNTECT_FFE_LIGHT
+            .get_or_init(|| Syntect::new(include_bytes!("../assets/ffe-light.tmTheme"))),
     }
 }
