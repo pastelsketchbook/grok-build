@@ -98,10 +98,10 @@ impl SlashCommand for ThemeCommand {
                 ""
             };
             ArgItem {
-                display: kind.display_name().to_string(),
+                display: kind.human_display_name().to_string(),
                 match_text: kind.display_name().to_string(),
                 insert_text: kind.display_name().to_string(),
-                description: format!("{}{active}", kind.display_name()),
+                description: format!("{}{active}", kind.human_display_name()),
             }
         }));
 
@@ -421,8 +421,8 @@ mod tests {
             system_appearance::set_mock(Some(system_appearance::SystemAppearance::Light));
             let cmd = ThemeCommand;
             cmd.preview_arg("auto");
-            // Default auto config maps Light -> GrokDay.
-            assert_eq!(Theme::current_kind(), ThemeKind::GrokDay);
+            // Default auto config maps Light -> FfeLight.
+            assert_eq!(Theme::current_kind(), ThemeKind::FfeLight);
         });
     }
 

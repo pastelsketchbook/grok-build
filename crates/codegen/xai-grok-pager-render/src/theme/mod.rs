@@ -19,6 +19,8 @@ mod groknight;
 pub mod md_style;
 pub mod osc11;
 mod oscura;
+mod postrboard_dark;
+mod postrboard_light;
 mod rosepine;
 pub mod system_appearance;
 mod terminal_default;
@@ -39,6 +41,10 @@ pub enum ThemeKind {
     FfeDark = 6,
     /// FFE light — cool pale base + deepened mint/coral accents.
     FfeLight = 7,
+    /// Postrboard dark — deep navy + sky blue accent.
+    PostrboardDark = 8,
+    /// Postrboard light — pale warm base + sky blue accent.
+    PostrboardLight = 9,
     /// Meta-variant: follow system dark/light appearance.
     ///
     /// Never stored in `cache::CURRENT` — resolved to a concrete
@@ -59,6 +65,8 @@ impl ThemeKind {
         ThemeKind::OscuraMidnight,
         ThemeKind::FfeDark,
         ThemeKind::FfeLight,
+        ThemeKind::PostrboardDark,
+        ThemeKind::PostrboardLight,
     ];
 
     /// Theme kinds available on the current terminal.
@@ -69,7 +77,14 @@ impl ThemeKind {
         // Two possible results — pick the right const slice based on
         // the detected color level. No heap allocation needed.
         const ALL: &[ThemeKind] = ThemeKind::ALL;
-        const NO_TRUECOLOR: &[ThemeKind] = &[ThemeKind::GrokNight, ThemeKind::GrokDay];
+        const NO_TRUECOLOR: &[ThemeKind] = &[
+            ThemeKind::GrokNight,
+            ThemeKind::GrokDay,
+            ThemeKind::FfeDark,
+            ThemeKind::FfeLight,
+            ThemeKind::PostrboardDark,
+            ThemeKind::PostrboardLight,
+        ];
 
         if color_support::detect().has_truecolor() {
             ALL
@@ -88,7 +103,26 @@ impl ThemeKind {
             Self::OscuraMidnight => "oscura-midnight",
             Self::FfeDark => "ffe-dark",
             Self::FfeLight => "ffe-light",
+            Self::PostrboardDark => "postrboard-dark",
+            Self::PostrboardLight => "postrboard-light",
             Self::Auto => "auto",
+        }
+    }
+
+    /// Human-friendly label (capitalised, spaced) for display in the
+    /// slash dropdown and settings modal.
+    pub fn human_display_name(self) -> &'static str {
+        match self {
+            Self::GrokNight => "Grok Night",
+            Self::GrokDay => "Grok Day",
+            Self::TokyoNight => "Tokyo Night",
+            Self::RosePineMoon => "Rose Pine Moon",
+            Self::OscuraMidnight => "Oscura Midnight",
+            Self::FfeDark => "FFE Dark",
+            Self::FfeLight => "FFE Light",
+            Self::PostrboardDark => "Postrboard Dark",
+            Self::PostrboardLight => "Postrboard Light",
+            Self::Auto => "Auto",
         }
     }
 
@@ -104,10 +138,10 @@ impl ThemeKind {
             Self::GrokDay => false,
             Self::RosePineMoon => true,
             Self::OscuraMidnight => true,
-            // Cool-tinted navy / pale-gray bases lose character when quantized.
-            Self::FfeDark => true,
-            Self::FfeLight => true,
-            // Auto is resolved to a concrete theme before rendering.
+            Self::FfeDark => false,
+            Self::FfeLight => false,
+            Self::PostrboardDark => false,
+            Self::PostrboardLight => false,
             Self::Auto => false,
         }
     }
@@ -127,6 +161,8 @@ impl ThemeKind {
             "oscura" | "oscura-midnight" => Some(Self::OscuraMidnight),
             "ffe-dark" | "ffedark" | "ffe_dark" => Some(Self::FfeDark),
             "ffe-light" | "ffelight" | "ffe_light" | "ffe" => Some(Self::FfeLight),
+            "postrboard-dark" | "postrboard" => Some(Self::PostrboardDark),
+            "postrboard-light" => Some(Self::PostrboardLight),
             _ => None,
         }
     }
@@ -156,17 +192,9 @@ pub fn canonical_name(value: &str) -> Option<&'static str> {
 /// Human-friendly display name for a canonical theme value (e.g.
 /// `"groknight"` → `"Grok Night"`). Falls back to `value` verbatim.
 pub fn display_name_for_canonical(value: &str) -> &str {
-    match value {
-        "auto" => "Auto",
-        "groknight" => "Grok Night",
-        "grokday" => "Grok Day",
-        "tokyonight" => "Tokyo Night",
-        "rosepine-moon" => "Rose Pine Moon",
-        "oscura-midnight" => "Oscura Midnight",
-        "ffe-dark" => "FFE Dark",
-        "ffe-light" => "FFE Light",
-        other => other,
-    }
+    ThemeKind::from_name(value)
+        .map(|k| k.human_display_name())
+        .unwrap_or(value)
 }
 
 impl Default for Theme {
@@ -295,8 +323,8 @@ impl Theme {
             ThemeKind::OscuraMidnight => Self::oscura_midnight(),
             ThemeKind::FfeDark => Self::ffe_dark(),
             ThemeKind::FfeLight => Self::ffe_light(),
-            // Auto is resolved to a concrete theme before being stored;
-            // if reached, fall back to GrokNight.
+            ThemeKind::PostrboardDark => Self::postrboard_dark(),
+            ThemeKind::PostrboardLight => Self::postrboard_light(),
             ThemeKind::Auto => Self::groknight(),
         };
         // Sample polarity pre-quantization — post-quantize `bg_base` may
@@ -706,6 +734,8 @@ mod tests {
         assert!(!ThemeKind::OscuraMidnight.is_auto());
         assert!(!ThemeKind::FfeDark.is_auto());
         assert!(!ThemeKind::FfeLight.is_auto());
+        assert!(!ThemeKind::PostrboardDark.is_auto());
+        assert!(!ThemeKind::PostrboardLight.is_auto());
     }
 
     #[test]
@@ -726,8 +756,10 @@ mod tests {
         assert!(Theme::rosepine_moon().is_dark());
         assert!(Theme::oscura_midnight().is_dark());
         assert!(Theme::ffe_dark().is_dark());
+        assert!(Theme::postrboard_dark().is_dark());
         assert!(!Theme::grokday().is_dark());
         assert!(!Theme::ffe_light().is_dark());
+        assert!(!Theme::postrboard_light().is_dark());
     }
 
     #[test]
@@ -1011,6 +1043,8 @@ mod tests {
                 ThemeKind::OscuraMidnight => Theme::oscura_midnight(),
                 ThemeKind::FfeDark => Theme::ffe_dark(),
                 ThemeKind::FfeLight => Theme::ffe_light(),
+                ThemeKind::PostrboardDark => Theme::postrboard_dark(),
+                ThemeKind::PostrboardLight => Theme::postrboard_light(),
                 ThemeKind::Auto => unreachable!("ALL excludes Auto"),
             };
             let track = lum(theme.scrollbar_bg, "scrollbar_bg", kind);
@@ -1162,6 +1196,18 @@ mod tests {
         assert_eq!(ThemeKind::from_name("ffe-dark"), Some(ThemeKind::FfeDark));
         assert_eq!(ThemeKind::from_name("ffe-light"), Some(ThemeKind::FfeLight));
         assert_eq!(ThemeKind::from_name("ffe"), Some(ThemeKind::FfeLight));
+        assert_eq!(
+            ThemeKind::from_name("postrboard-dark"),
+            Some(ThemeKind::PostrboardDark)
+        );
+        assert_eq!(
+            ThemeKind::from_name("postrboard"),
+            Some(ThemeKind::PostrboardDark)
+        );
+        assert_eq!(
+            ThemeKind::from_name("postrboard-light"),
+            Some(ThemeKind::PostrboardLight)
+        );
     }
 
     /// `FromStr` agrees with `from_name` for all canonicals + aliases.
@@ -1192,6 +1238,9 @@ mod tests {
             ("ffelight", ThemeKind::FfeLight),
             ("ffe_light", ThemeKind::FfeLight),
             ("ffe", ThemeKind::FfeLight),
+            ("postrboard-dark", ThemeKind::PostrboardDark),
+            ("postrboard", ThemeKind::PostrboardDark),
+            ("postrboard-light", ThemeKind::PostrboardLight),
         ];
         for (name, expected) in cases {
             assert_eq!(

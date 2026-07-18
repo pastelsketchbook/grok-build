@@ -17,11 +17,13 @@ use unicode_width::UnicodeWidthStr;
 use crate::render::SafeBuf;
 use crate::render::line_utils::truncate_str;
 use crate::render::scrollbar::render_scrollbar_styled;
-use crate::slash::{MAX_VISIBLE_SUGGESTIONS, SlashSnapshot, SuggestionRow};
+use crate::slash::{max_visible_suggestions, SlashSnapshot, SuggestionRow};
 use crate::theme::Theme;
 
 /// Maximum number of visible rows in the dropdown (excluding separator).
-pub const MAX_DROPDOWN_ROWS: u16 = MAX_VISIBLE_SUGGESTIONS as u16;
+pub fn max_dropdown_rows() -> u16 {
+    max_visible_suggestions() as u16
+}
 
 /// Hard cap on label column width (labels longer than this are truncated).
 const LABEL_CAP: usize = 40;
@@ -33,7 +35,7 @@ const LABEL_DESC_GAP: usize = 2;
 const PREFIX_W: usize = 2;
 
 /// Terminal rows needed to show every item at `items_width`, capped at
-/// [`MAX_DROPDOWN_ROWS`].
+/// [`max_dropdown_rows()`].
 ///
 /// Items render as flat lines (label + wrapped-description continuations),
 /// so an item-count height starves wrapped items and can leave later
@@ -42,7 +44,8 @@ pub fn desired_item_rows(items: &[SuggestionRow], items_width: u16) -> u16 {
     if items.is_empty() {
         return 0;
     }
-    flat_line_count(items, items_width as usize, MAX_DROPDOWN_ROWS as usize) as u16
+    let max_rows = max_dropdown_rows() as usize;
+    flat_line_count(items, items_width as usize, max_rows) as u16
 }
 
 /// Compute the aligned label column width from all visible items.
@@ -468,7 +471,7 @@ mod tests {
                 indices: vec![],
             })
             .collect();
-        assert_eq!(desired_item_rows(&matches, 80), MAX_DROPDOWN_ROWS);
+        assert_eq!(desired_item_rows(&matches, 80), max_dropdown_rows());
         assert_eq!(desired_item_rows(&[], 80), 0);
     }
 
@@ -533,7 +536,7 @@ mod tests {
             row("/b", ""),
         ];
         for width in 0..=8u16 {
-            assert!(desired_item_rows(&nasty, width) <= MAX_DROPDOWN_ROWS);
+            assert!(desired_item_rows(&nasty, width) <= max_dropdown_rows());
             for height in 0..=3u16 {
                 let snap = SlashSnapshot {
                     open: true,
@@ -565,7 +568,7 @@ mod tests {
             rows > items.len() as u16,
             "wrapped lines must exceed item count, got {rows}"
         );
-        assert!(rows <= MAX_DROPDOWN_ROWS);
+        assert!(rows <= max_dropdown_rows());
 
         // All-short descriptions keep the one-row-per-item sizing.
         let short = vec![row("/exit", "Quit"), row("/model", "Switch model")];
@@ -622,7 +625,7 @@ mod tests {
         let matches: Vec<SuggestionRow> = (0..4).map(|i| row(&format!("/cmd{i}"), long)).collect();
         let width: u16 = 60;
         let rows = desired_item_rows(&matches, width);
-        assert_eq!(rows, MAX_DROPDOWN_ROWS, "content must exceed the cap");
+        assert_eq!(rows, max_dropdown_rows(), "content must exceed the cap");
 
         let snap = SlashSnapshot {
             open: true,

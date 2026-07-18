@@ -49,6 +49,8 @@ fn theme_kind_from_u8(byte: u8) -> ThemeKind {
         x if x == ThemeKind::OscuraMidnight as u8 => ThemeKind::OscuraMidnight,
         x if x == ThemeKind::FfeDark as u8 => ThemeKind::FfeDark,
         x if x == ThemeKind::FfeLight as u8 => ThemeKind::FfeLight,
+        x if x == ThemeKind::PostrboardDark as u8 => ThemeKind::PostrboardDark,
+        x if x == ThemeKind::PostrboardLight as u8 => ThemeKind::PostrboardLight,
         x if x == ThemeKind::Auto as u8 => ThemeKind::Auto,
         _ => ThemeKind::GrokNight,
     }
@@ -421,7 +423,7 @@ mod tests {
             system_appearance::set_mock(Some(system_appearance::SystemAppearance::Light));
             assert_eq!(
                 resolve_from_config(Some(ThemeKind::Auto), false),
-                ThemeKind::GrokDay
+                ThemeKind::FfeLight
             );
             assert!(is_auto_mode(), "auto must arm the appearance watcher");
 
@@ -460,20 +462,20 @@ mod tests {
     // -- resolve_auto --------------------------------------------------------
 
     #[test]
-    fn resolve_auto_dark_system_returns_groknight() {
+    fn resolve_auto_dark_system_returns_ffe_dark() {
         with_test_env(|| {
             system_appearance::set_mock(Some(system_appearance::SystemAppearance::Dark));
             let result = resolve_auto();
-            assert_eq!(result, ThemeKind::GrokNight);
+            assert_eq!(result, ThemeKind::FfeDark);
         });
     }
 
     #[test]
-    fn resolve_auto_light_system_returns_grokday() {
+    fn resolve_auto_light_system_returns_ffe_light() {
         with_test_env(|| {
             system_appearance::set_mock(Some(system_appearance::SystemAppearance::Light));
             let result = resolve_auto();
-            assert_eq!(result, ThemeKind::GrokDay);
+            assert_eq!(result, ThemeKind::FfeLight);
         });
     }
 
@@ -536,7 +538,7 @@ mod tests {
         with_test_env(|| {
             system_appearance::set_mock(Some(system_appearance::SystemAppearance::Dark));
             let result = resolve_from_config(Some(ThemeKind::Auto), true);
-            assert_eq!(result, ThemeKind::GrokNight);
+            assert_eq!(result, ThemeKind::FfeDark);
             assert!(is_auto_mode(), "auto config must enable auto mode");
         });
     }
@@ -546,7 +548,7 @@ mod tests {
         with_test_env(|| {
             system_appearance::set_mock(Some(system_appearance::SystemAppearance::Light));
             let result = resolve_from_config(Some(ThemeKind::Auto), true);
-            assert_eq!(result, ThemeKind::GrokDay);
+            assert_eq!(result, ThemeKind::FfeLight);
             assert!(is_auto_mode());
         });
     }

@@ -98,8 +98,8 @@ pub fn to_theme_kind(
     light_theme: Option<ThemeKind>,
 ) -> ThemeKind {
     match appearance {
-        SystemAppearance::Light => light_theme.unwrap_or(ThemeKind::GrokDay),
-        SystemAppearance::Dark => dark_theme.unwrap_or(ThemeKind::GrokNight),
+        SystemAppearance::Light => light_theme.unwrap_or(ThemeKind::FfeLight),
+        SystemAppearance::Dark => dark_theme.unwrap_or(ThemeKind::FfeDark),
     }
 }
 
@@ -214,15 +214,15 @@ mod tests {
     }
 
     #[test]
-    fn to_theme_kind_dark_defaults_to_groknight() {
+    fn to_theme_kind_dark_defaults_to_ffe_dark() {
         let result = to_theme_kind(SystemAppearance::Dark, None, None);
-        assert_eq!(result, ThemeKind::GrokNight);
+        assert_eq!(result, ThemeKind::FfeDark);
     }
 
     #[test]
-    fn to_theme_kind_light_defaults_to_grokday() {
+    fn to_theme_kind_light_defaults_to_ffe_light() {
         let result = to_theme_kind(SystemAppearance::Light, None, None);
-        assert_eq!(result, ThemeKind::GrokDay);
+        assert_eq!(result, ThemeKind::FfeLight);
     }
 
     #[test]
@@ -257,15 +257,15 @@ mod tests {
     #[test]
     fn to_theme_kind_dark_ignores_light_override() {
         let result = to_theme_kind(SystemAppearance::Dark, None, Some(ThemeKind::TokyoNight));
-        // Dark appearance should use the dark default, not the light override.
-        assert_eq!(result, ThemeKind::GrokNight);
+        // Dark appearance should use the dark default (FfeDark), not the light override.
+        assert_eq!(result, ThemeKind::FfeDark);
     }
 
     #[test]
     fn to_theme_kind_light_ignores_dark_override() {
         let result = to_theme_kind(SystemAppearance::Light, Some(ThemeKind::TokyoNight), None);
-        // Light appearance should use the light default, not the dark override.
-        assert_eq!(result, ThemeKind::GrokDay);
+        // Light appearance should use the light default (FfeLight), not the dark override.
+        assert_eq!(result, ThemeKind::FfeLight);
     }
 
     #[test]

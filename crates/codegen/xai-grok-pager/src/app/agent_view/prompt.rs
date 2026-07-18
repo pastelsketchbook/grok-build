@@ -154,13 +154,13 @@ impl AgentView {
         if self.prompt.slash_open() && !self.prompt.file_search_visible() {
             if prompt_paging && registry.matches_id(ActionId::PageUp, key) {
                 self.prompt
-                    .slash_scroll_selection(-(crate::slash::MAX_VISIBLE_SUGGESTIONS as isize));
+                    .slash_scroll_selection(-(crate::slash::max_visible_suggestions() as isize));
                 self.prompt.slash_preview_current_selection();
                 return InputOutcome::Changed;
             }
             if prompt_paging && registry.matches_id(ActionId::PageDown, key) {
                 self.prompt
-                    .slash_scroll_selection(crate::slash::MAX_VISIBLE_SUGGESTIONS as isize);
+                    .slash_scroll_selection(crate::slash::max_visible_suggestions() as isize);
                 self.prompt.slash_preview_current_selection();
                 return InputOutcome::Changed;
             }

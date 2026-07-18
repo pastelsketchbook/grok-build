@@ -74,12 +74,22 @@ const THEME_CHOICES: &[EnumChoice] = &[
     EnumChoice {
         canonical: "ffe-dark",
         display: "FFE Dark",
-        description: "Fuzzy Find Everything dark: mint on navy; needs truecolor.",
+        description: "Fuzzy Find Everything dark: mint on navy.",
     },
     EnumChoice {
         canonical: "ffe-light",
         display: "FFE Light",
-        description: "Fuzzy Find Everything light: mint on pale gray; needs truecolor.",
+        description: "Fuzzy Find Everything light: mint on pale gray.",
+    },
+    EnumChoice {
+        canonical: "postrboard-dark",
+        display: "Postrboard Dark",
+        description: "Deep navy with sky blue accent; inspired by Postrboard.",
+    },
+    EnumChoice {
+        canonical: "postrboard-light",
+        display: "Postrboard Light",
+        description: "Warm pale base with sky blue accent; inspired by Postrboard.",
     },
 ];
 
@@ -513,12 +523,22 @@ const CONCRETE_THEME_CHOICES: &[EnumChoice] = &[
     EnumChoice {
         canonical: "ffe-dark",
         display: "FFE Dark",
-        description: "Fuzzy Find Everything dark: mint on navy; needs truecolor.",
+        description: "Fuzzy Find Everything dark: mint on navy.",
     },
     EnumChoice {
         canonical: "ffe-light",
         display: "FFE Light",
-        description: "Fuzzy Find Everything light: mint on pale gray; needs truecolor.",
+        description: "Fuzzy Find Everything light: mint on pale gray.",
+    },
+    EnumChoice {
+        canonical: "postrboard-dark",
+        display: "Postrboard Dark",
+        description: "Deep navy with sky blue accent; inspired by Postrboard.",
+    },
+    EnumChoice {
+        canonical: "postrboard-light",
+        display: "Postrboard Light",
+        description: "Warm pale base with sky blue accent; inspired by Postrboard.",
     },
 ];
 
@@ -721,8 +741,8 @@ pub fn default_settings() -> Vec<SettingMeta> {
             description: "Theme to use when the system is in dark mode (only with theme=auto).",
             keywords: &["auto", "dark", "theme", "system", "appearance", "night"],
             kind: SettingKind::Enum {
-                // `Option<String>` — `None` falls back to "groknight".
-                default: "groknight",
+                // `Option<String>` — `None` falls back to "ffe-dark".
+                default: "ffe-dark",
                 choices: CONCRETE_THEME_CHOICES,
                 supports_preview: true,
             },
@@ -737,8 +757,8 @@ pub fn default_settings() -> Vec<SettingMeta> {
             description: "Theme to use when the system is in light mode (only with theme=auto).",
             keywords: &["auto", "light", "theme", "system", "appearance", "day"],
             kind: SettingKind::Enum {
-                // `Option<String>` — `None` falls back to "grokday".
-                default: "grokday",
+                // `Option<String>` — `None` falls back to "ffe-light".
+                default: "ffe-light",
                 choices: CONCRETE_THEME_CHOICES,
                 supports_preview: true,
             },

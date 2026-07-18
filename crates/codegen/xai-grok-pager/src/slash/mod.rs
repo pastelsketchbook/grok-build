@@ -30,9 +30,12 @@ pub use command::{AppCtx, ArgItem, CommandExecCtx, CommandResult, SlashCommand};
 
 /// Maximum number of visible rows in the dropdown (scroll beyond this).
 ///
-/// Sized so the full `/theme` catalog fits without scrolling: `auto` plus
-/// every concrete [`crate::theme::ThemeKind::ALL`] entry (currently 7).
-pub const MAX_VISIBLE_SUGGESTIONS: usize = 8;
+/// Dynamically sized so the full `/theme` catalog fits without scrolling:
+/// `auto` plus every concrete [`crate::theme::ThemeKind::ALL`] entry,
+/// with a minimum of 6 rows.
+pub fn max_visible_suggestions() -> usize {
+    (crate::theme::ThemeKind::ALL.len() + 1).max(6)
+}
 
 // ---------------------------------------------------------------------------
 // SuggestionRow

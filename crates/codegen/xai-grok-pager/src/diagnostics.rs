@@ -773,7 +773,7 @@ pub fn format_themes_env_line(level: ColorLevel) -> String {
     let names: Vec<&str> = ThemeKind::ALL
         .iter()
         .filter(|k| !k.requires_truecolor())
-        .map(|k| k.display_name())
+        .map(|k| k.human_display_name())
         .collect();
     format!(
         "  themes       {}/{}: {}\n",
@@ -2482,7 +2482,7 @@ mod tests {
                 line.starts_with(&format!("  themes       {n}/{total}: ")),
                 "level {level:?}: {line}"
             );
-            assert!(line.contains("groknight") && line.contains("grokday"));
+            assert!(line.contains("Grok Night") && line.contains("Grok Day"));
             assert!(!line.contains("tokyonight"));
         }
     }
